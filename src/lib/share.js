@@ -1,5 +1,7 @@
 // Кодирование и восстановление расклада в URL-хеше (#s=...) без сервера.
-// Используем компактные ключи и UTF-8-безопасный base64url.
+// Старые ссылки со старыми тонами (calm, romantic) автоматически преобразуются в soft.
+
+import { normalizeTone } from '../data/tones.js';
 
 function toBase64Url(str) {
   const bytes = new TextEncoder().encode(str);
@@ -25,7 +27,7 @@ export function encodeShareState({ mode, spreadId, tone, drawn, deck, question, 
     v: 1,
     m: mode === 'runes' ? 'r' : 't',
     s: spreadId,
-    t: tone,
+    t: normalizeTone(tone),
     c: indices,
   };
   const q = (question || '').trim().slice(0, 180);
@@ -52,8 +54,7 @@ export function decodeShareHash(hash, decksByMode, spreadsByMode) {
     const deck = decksByMode[mode];
     const spreads = spreadsByMode[mode];
     const spread = spreads.find((sp) => sp.id === data.s) || spreads[0];
-    const validTones = ['hard', 'calm', 'neutral', 'romantic'];
-    const tone = validTones.includes(data.t) ? data.t : 'neutral';
+    const tone = normalizeTone(data.t);
 
     const drawn = data.c.slice(0, spread.positions.length).map((pair) => {
       const idx = Array.isArray(pair) ? Number(pair[0]) : 0;

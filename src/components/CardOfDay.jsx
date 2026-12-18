@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import CardArt, { cardTexture } from './CardArt.jsx';
-import { toneMeaning } from '../data/tones.js';
+import { toneDayTip, toneMeaning } from '../data/tones.js';
 import { playCardFlip } from '../lib/sound.js';
 
 export default function CardOfDay({ drawn, tone, soundEnabled, onRedraw }) {
@@ -75,7 +75,7 @@ export default function CardOfDay({ drawn, tone, soundEnabled, onRedraw }) {
               {toneMeaning(card, reversed, tone)}
             </p>
             <p className="day-card-tip">
-              На ближайшие сутки держите этот образ рядом: он подскажет, где стоит замедлиться, а где — смело шагнуть вперёд.
+              {toneDayTip(tone)}
             </p>
             <button type="button" className="link-btn" onClick={handleRedraw}>
               Вытянуть другую карту дня

@@ -661,7 +661,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
 }
 .tone-grid {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 8px;
   margin-bottom: 10px;
 }
@@ -972,4 +972,48 @@ button, input, select, textarea { font: inherit; color: inherit; }
 @media (prefers-reduced-motion: reduce) {
   .card-inner, .tarot-card, .card-sheen, .rune-tile { transition: none !important; animation: none !important; }
   .tarot-card.is-revealed .card-inner { transform: rotateY(180deg); }
+}
+
+/* Счётчик карт на кнопках раскладов, голос анализа и часовой пояс в натальной карте */
+.spread-option, .tone-option { min-width: 0; }
+.spread-title { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; }
+.spread-count {
+  font-size: 0.72rem;
+  font-weight: 600;
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  color: var(--muted);
+}
+.analysis-voice {
+  margin-top: 6px !important;
+  color: var(--text) !important;
+  font-style: italic;
+}
+.natal-tz-row {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 8px 0 4px;
+}
+.natal-tz-edit {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.natal-tz-input {
+  width: 96px;
+  padding: 6px 8px;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  background: var(--bg-2);
+  color: var(--text);
+}
+.big-item { gap: 4px; }
+@media (max-width: 480px) {
+  .tone-grid { grid-template-columns: 1fr; }
+  .tone-option { min-height: 46px; padding: 9px 12px; }
+  .tone-title { font-size: 0.94rem; }
+  .tone-hint { font-size: 0.8rem; line-height: 1.3; }
 }

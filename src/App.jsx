@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { cards } from './data/cards.js';
 import { runes } from './data/runes.js';
 import { tarotSpreads, runeSpreads } from './data/spreads.js';
-import { tones, toneMeaning, tonePosition } from './data/tones.js';
+import { normalizeTone, tones, toneMeaning, tonePosition } from './data/tones.js';
 import { drawCards } from './lib/deck.js';
 import {
   analyzeQuestion,
@@ -11,7 +11,7 @@ import {
   questionHints,
   recommendedSpread,
 } from './lib/question.js';
-import { buildReadingSynthesis, questionContext } from './lib/context.js';
+import { buildReadingSynthesis, questionContext, toneQuestionSummary } from './lib/context.js';
 import { buildShareUrl, decodeShareHash } from './lib/share.js';
 import { playCardFlip, playRuneTap, playShuffle } from './lib/sound.js';
 import TarotCard from './components/TarotCard.jsx';
@@ -46,7 +46,7 @@ export default function App() {
   const [spreadId, setSpreadId] = useState('three');
   const [manualSpread, setManualSpread] = useState(false);
   const [question, setQuestion] = useState('');
-  const [tone, setTone] = useState('neutral');
+  const [tone, setTone] = useState(() => normalizeTone(readPref('tarot-tone', 'neutral')));
   const [allowReversed, setAllowReversed] = useState(true);
 
   // Режим наставника: 2 наводящих вопроса перед раскладом
@@ -88,6 +88,14 @@ export default function App() {
     }
   }, [soundEnabled]);
 
+  useEffect(() => {
+    try {
+      localStorage.setItem('tarot-tone', normalizeTone(tone));
+    } catch {
+      // ignore
+    }
+  }, [tone]);
+
   // Восстановление расклада из ссылки #s=... при открытии
   useEffect(() => {
     function loadFromHash() {
@@ -127,7 +135,7 @@ export default function App() {
   const divMode = mode === 'runes' ? 'runes' : 'tarot';
   const m = divinationModes[divMode];
   const analysis = analyzeQuestion(question);
-  const autoSpreadId = analysis ? recommendedSpread(analysis.category, divMode) : null;
+  const autoSpreadId = analysis ? recommendedSpread(analysis, divMode) : null;
   const spread = m.spreads.find((s) => s.id === spreadId) || m.spreads[0];
   const isRunes = divMode === 'runes';
   const autoSpread = autoSpreadId ? m.spreads.find((s) => s.id === autoSpreadId) : null;
@@ -171,7 +179,7 @@ export default function App() {
     const a = analyzeQuestion(value);
     if (a) {
       setManualSpread(false);
-      setSpreadId(recommendedSpread(a.category, divMode));
+      setSpreadId(recommendedSpread(a, divMode));
     }
     setDrawn(null);
     setRevealed([]);
@@ -191,7 +199,7 @@ export default function App() {
     setMode(next);
     if (next === 'natal') return;
     const list = divinationModes[next].spreads;
-    if (analysis && !manualSpread) setSpreadId(recommendedSpread(analysis.category, next));
+    if (analysis && !manualSpread) setSpreadId(recommendedSpread(analysis, next));
     else if (!list.some((s) => s.id === spreadId)) setSpreadId('three');
     setDrawn(null);
     setRevealed([]);
@@ -370,8 +378,9 @@ export default function App() {
                   </p>
                   <p>
                     <span className="analysis-label">Подходящий расклад:</span>{' '}
-                    <strong>{autoSpread ? autoSpread.title + ' — ' + autoSpread.subtitle : ''}</strong>
+                    <strong>{autoSpread ? autoSpread.title + ' (' + autoSpread.positions.length + ') — ' + autoSpread.subtitle : ''}</strong>
                   </p>
+                  <p className="analysis-voice">{toneQuestionSummary(analysis, autoSpread || spread, tone)}</p>
                   {manualSpread && autoSpread && spread.id !== autoSpread.id && (
                     <button type="button" className="link-btn" onClick={useAutoSpread}>
                       Вернуть подобранный расклад
@@ -455,11 +464,11 @@ export default function App() {
 
                     {(mentorGoal || mentorBlocker) && (
                       <p className="mentor-echo">
-                        Наставник слышит:
-                        {mentorGoal ? ' ваш главный ориентир — «' + mentorGoal + '»' : ''}
+                        Запомнила:
+                        {mentorGoal ? ' важнее всего для вас — «' + mentorGoal + '»' : ''}
                         {mentorGoal && mentorBlocker ? ',' : ''}
-                        {mentorBlocker ? ' а точка напряжения — «' + mentorBlocker + '»' : ''}.
-                        Расклад заговорит точнее.
+                        {mentorBlocker ? ' а держит — «' + mentorBlocker + '»' : ''}.
+                        Учту это в толковании и общем выводе.
                       </p>
                     )}
                   </div>
@@ -481,6 +490,12 @@ export default function App() {
                   >
                     <span className="spread-title">
                       {s.title}
+                      <span className="spread-count">
+                        {s.positions.length}{' '}
+                        {isRunes
+                          ? s.positions.length === 1 ? 'руна' : s.positions.length < 5 ? 'руны' : 'рун'
+                          : s.positions.length === 1 ? 'карта' : s.positions.length < 5 ? 'карты' : 'карт'}
+                      </span>
                       {autoSpreadId === s.id && <span className="auto-badge">подобран</span>}
                     </span>
                     <span className="spread-sub">{s.subtitle}</span>
@@ -645,10 +660,9 @@ export default function App() {
 
                     <div className="summary-col summary-system">
                       <h3>Разбор расклада</h3>
-                      <p className="summary-sub">Локальный анализ в браузере</p>
-                      <p>{synthesis.questionLine}</p>
-                      <p>{synthesis.pattern}</p>
-                      <p>{synthesis.arc}</p>
+                      <p className="summary-sub">Итог по выпавшим {reading.mode === 'runes' ? 'рунам' : 'картам'}</p>
+                      <p>{synthesis.mainAnswer}</p>
+                      {synthesis.balanceLine && <p>{synthesis.balanceLine}</p>}
                       {synthesis.mentorLine && <p>{synthesis.mentorLine}</p>}
                       <p className="summary-closing">{synthesis.toneWrap}</p>
                     </div>

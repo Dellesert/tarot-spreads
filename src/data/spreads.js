@@ -1,4 +1,13 @@
-import { choiceSpread, runeRelationsSpread } from './extraSpreads.js';
+import {
+  celtic10Spread,
+  choiceSpread,
+  deep6Spread,
+  path8Spread,
+  quick3Spread,
+  runeRelationsSpread,
+  year12Spread,
+} from './extraSpreads.js';
+
 const positions3 = [
   { title: 'Прошлое', meaning: 'Что повлияло на ситуацию и привело к ней.' },
   { title: 'Настоящее', meaning: 'Что происходит сейчас и в чём суть момента.' },
@@ -10,9 +19,10 @@ export const tarotSpreads = [
     id: 'day',
     title: 'Одна карта',
     subtitle: 'Совет дня',
-    description: 'Одна карта — подсказка и настрой на сегодня.',
-    positions: [{ title: 'Совет дня', meaning: 'Главный совет и энергия сегодняшнего дня.' }],
+    description: 'Одна карта — короткая подсказка и настрой на сегодня.',
+    positions: [{ title: 'Совет дня', meaning: 'Главный совет и настроение сегодняшнего дня.' }],
   },
+  quick3Spread,
   {
     id: 'three',
     title: 'Три карты',
@@ -24,7 +34,7 @@ export const tarotSpreads = [
     id: 'situation',
     title: 'Ситуация',
     subtitle: 'Суть · Препятствие · Совет',
-    description: 'Разбор вопроса: в чём суть, что мешает и как действовать.',
+    description: 'Разбор вопроса: в чём суть, что мешает и как лучше поступить.',
     positions: [
       { title: 'Суть ситуации', meaning: 'Главное, что происходит на самом деле.' },
       { title: 'Препятствие', meaning: 'Что мешает или на что стоит обратить внимание.' },
@@ -41,7 +51,12 @@ export const tarotSpreads = [
       { title: 'Партнёр', meaning: 'Чувства и состояние другого человека.' },
       { title: 'Между вами', meaning: 'Что происходит между вами и куда развиваются отношения.' },
     ],
-  },  choiceSpread,
+  },
+  choiceSpread,
+  deep6Spread,
+  path8Spread,
+  celtic10Spread,
+  year12Spread,
 ];
 
 export const runeSpreads = [
@@ -49,9 +64,10 @@ export const runeSpreads = [
     id: 'day',
     title: 'Одна руна',
     subtitle: 'Совет дня',
-    description: 'Одна руна — подсказка и настрой на сегодня.',
-    positions: [{ title: 'Совет дня', meaning: 'Главный совет и энергия сегодняшнего дня.' }],
+    description: 'Одна руна — короткая подсказка и настрой на сегодня.',
+    positions: [{ title: 'Совет дня', meaning: 'Главный совет и настроение сегодняшнего дня.' }],
   },
+  quick3Spread,
   {
     id: 'three',
     title: 'Три руны',
@@ -63,7 +79,7 @@ export const runeSpreads = [
     id: 'situation',
     title: 'Ситуация',
     subtitle: 'Суть · Препятствие · Совет',
-    description: 'Разбор вопроса: в чём суть, что мешает и как действовать.',
+    description: 'Разбор вопроса: в чём суть, что мешает и как лучше поступить.',
     positions: [
       { title: 'Суть ситуации', meaning: 'Главное, что происходит на самом деле.' },
       { title: 'Препятствие', meaning: 'Что мешает или на что стоит обратить внимание.' },

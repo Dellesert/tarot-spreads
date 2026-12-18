@@ -1,69 +1,231 @@
-:root {
-  --bg: #140f24;
-  --bg-2: #1e1636;
+:root,
+[data-theme="dark"] {
+  --bg: #120d21;
+  --bg-glow: #382664;
+  --bg-2: #1d1535;
   --panel: #241b40;
+  --panel-alt: #2e2250;
   --line: #4a3a78;
   --gold: #e6c27a;
-  --gold-soft: #f3dfa9;
-  --text: #f1ecfa;
-  --muted: #bdb2d6;
-  --accent: #8d6bd6;
+  --gold-soft: #f5e2b0;
+  --text: #f3eefb;
+  --muted: #bfb4d8;
+  --accent: #9574e0;
+  --btn-ink: #241a08;
+  --shadow: 0 10px 30px rgba(0, 0, 0, 0.32);
+  --wheel-core: #17102b;
+  --wheel-outer: #231942;
+  --wheel-line: #564488;
+  --wheel-badge: #1e1538;
   --radius: 16px;
   color-scheme: dark;
 }
 
+[data-theme="light"] {
+  --bg: #f4ece0;
+  --bg-glow: #ead9bc;
+  --bg-2: #efe5d4;
+  --panel: #fffaf0;
+  --panel-alt: #f5ebd8;
+  --line: #d4bf9a;
+  --gold: #a67827;
+  --gold-soft: #7b5314;
+  --text: #271e33;
+  --muted: #655876;
+  --accent: #734cb8;
+  --btn-ink: #fffaf0;
+  --shadow: 0 10px 26px rgba(72, 48, 16, 0.1);
+  --wheel-core: #fff9ee;
+  --wheel-outer: #f1e4cb;
+  --wheel-line: #cdb48a;
+  --wheel-badge: #fffaf0;
+  color-scheme: light;
+}
+
 * { box-sizing: border-box; }
 
-html { -webkit-text-size-adjust: 100%; }
+html { -webkit-text-size-adjust: 100%; overflow-x: hidden; }
 
 body {
   margin: 0;
   min-height: 100vh;
   background:
-    radial-gradient(ellipse at 50% -10%, #3a2a66 0%, transparent 60%),
+    radial-gradient(ellipse at 50% -10%, var(--bg-glow) 0%, transparent 60%),
     var(--bg);
   color: var(--text);
   font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-  font-size: 17px;
+  font-size: 16.5px;
   line-height: 1.5;
   overflow-x: hidden;
+  transition: background-color 0.25s ease, color 0.25s ease;
 }
 
-button { font: inherit; color: inherit; }
+button, input, select, textarea { font: inherit; color: inherit; }
 
 .page {
-  max-width: 760px;
+  max-width: 780px;
   margin: 0 auto;
   padding:
-    calc(20px + env(safe-area-inset-top, 0px))
-    calc(16px + env(safe-area-inset-right, 0px))
-    calc(24px + env(safe-area-inset-bottom, 0px))
-    calc(16px + env(safe-area-inset-left, 0px));
+    calc(14px + env(safe-area-inset-top, 0px))
+    calc(14px + env(safe-area-inset-right, 0px))
+    calc(28px + env(safe-area-inset-bottom, 0px))
+    calc(14px + env(safe-area-inset-left, 0px));
 }
 
-.hero { text-align: center; padding: 8px 0 18px; }
-.hero-kicker { margin: 0; color: var(--gold); letter-spacing: 0.2em; font-size: 0.85rem; }
+/* Верхняя панель: тема и звук */
+.top-bar {
+  display: flex;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+.pill-btn {
+  min-height: 36px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--panel);
+  color: var(--gold-soft);
+  font-size: 0.84rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color 0.2s ease, transform 0.15s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+.pill-btn:hover { border-color: var(--gold); }
+.pill-btn:active { transform: scale(0.97); }
+
+.hero { text-align: center; padding: 6px 0 16px; }
+.hero-kicker { margin: 0; color: var(--gold); letter-spacing: 0.16em; font-size: 0.82rem; }
 .hero h1 {
   margin: 4px 0;
-  font-size: clamp(1.8rem, 7vw, 2.6rem);
+  font-size: clamp(1.7rem, 7vw, 2.5rem);
   font-family: Georgia, "Times New Roman", serif;
   color: var(--gold-soft);
 }
-.hero-sub { margin: 0; color: var(--muted); }
+.hero-sub { margin: 0 auto; max-width: 560px; color: var(--muted); font-size: 0.96rem; }
 
 .panel {
   background: var(--panel);
   border: 1px solid var(--line);
   border-radius: var(--radius);
-  padding: 18px 14px;
-  margin-bottom: 18px;
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+  padding: 16px 14px;
+  margin-bottom: 16px;
+  box-shadow: var(--shadow);
 }
 .panel h2 {
-  margin: 0 0 12px;
+  margin: 0 0 10px;
   font-size: 1.15rem;
   color: var(--gold-soft);
   font-family: Georgia, "Times New Roman", serif;
+}
+
+/* Баннер открытого по ссылке расклада */
+.shared-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 12px 14px;
+  margin-bottom: 16px;
+  border-radius: var(--radius);
+  background: var(--panel-alt);
+  border: 1.5px solid var(--gold);
+}
+.shared-banner p { margin: 2px 0 0; font-size: 0.88rem; color: var(--muted); }
+
+/* Карта дня */
+.day-card-panel {
+  background: linear-gradient(155deg, var(--panel), var(--panel-alt));
+  border-color: var(--gold);
+}
+.day-card-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+}
+.day-card-kicker {
+  margin: 0 0 2px;
+  font-size: 0.75rem;
+  letter-spacing: 0.1em;
+  color: var(--gold);
+  text-transform: uppercase;
+}
+.day-card-head h2 { margin-bottom: 0; }
+.day-card-body {
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+  margin-top: 12px;
+}
+.day-card-mini {
+  width: 96px !important;
+  min-height: 158px !important;
+  flex: none;
+}
+.day-card-text { flex: 1; min-width: 0; }
+.day-card-text h3 {
+  margin: 0 0 6px;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.1rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+.day-card-forecast { margin: 0 0 6px; font-size: 0.94rem; }
+.day-card-tip { margin: 0; font-size: 0.84rem; color: var(--muted); }
+
+.mini-btn {
+  min-height: 36px;
+  padding: 6px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: var(--bg-2);
+  color: var(--gold-soft);
+  font-size: 0.84rem;
+  font-weight: 600;
+  cursor: pointer;
+  flex: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.mini-btn:hover { border-color: var(--gold); }
+
+/* Переключатель разделов */
+.mode-switch {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+  padding: 5px;
+  margin-bottom: 16px;
+  background: var(--bg-2);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+}
+.mode-switch-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.mode-btn {
+  min-height: 46px;
+  padding: 6px 6px;
+  border: 0;
+  border-radius: 12px;
+  background: transparent;
+  color: var(--muted);
+  font-weight: 700;
+  font-size: clamp(0.84rem, 3.2vw, 1rem);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.mode-btn.is-active {
+  background: linear-gradient(180deg, var(--gold-soft), var(--gold));
+  color: var(--btn-ink);
+}
+[data-theme="light"] .mode-btn.is-active,
+[data-theme="light"] .btn-primary {
+  background: linear-gradient(180deg, #b88832, #8e6118);
+  color: #fffaf0;
 }
 
 .spread-grid {
@@ -72,7 +234,7 @@ button { font: inherit; color: inherit; }
   gap: 10px;
 }
 .spread-option {
-  min-height: 72px;
+  min-height: 70px;
   padding: 10px 12px;
   text-align: left;
   display: flex;
@@ -87,38 +249,39 @@ button { font: inherit; color: inherit; }
 }
 .spread-option.is-active {
   border-color: var(--gold);
-  background: #2f2352;
+  background: var(--panel-alt);
   box-shadow: 0 0 0 2px rgba(230, 194, 122, 0.25);
 }
 .spread-title { font-weight: 700; }
-.spread-sub { font-size: 0.85rem; color: var(--muted); }
-.spread-desc { color: var(--muted); margin: 12px 0; }
+.spread-sub { font-size: 0.84rem; color: var(--muted); }
+.spread-desc { color: var(--muted); margin: 12px 0; font-size: 0.94rem; }
 
 .toggle {
   display: flex;
   align-items: center;
   gap: 12px;
-  min-height: 48px;
-  margin-bottom: 12px;
+  min-height: 44px;
+  margin-bottom: 10px;
   cursor: pointer;
 }
-.toggle input { width: 24px; height: 24px; accent-color: var(--gold); margin: 0; }
+.toggle input { width: 22px; height: 22px; accent-color: var(--gold); margin: 0; flex: none; }
 
 .btn {
   display: block;
   width: 100%;
-  min-height: 52px;
-  padding: 12px 18px;
+  min-height: 50px;
+  padding: 12px 16px;
   border-radius: 14px;
   border: 2px solid transparent;
   font-weight: 700;
-  font-size: 1.05rem;
+  font-size: 1rem;
   cursor: pointer;
+  transition: transform 0.14s ease, border-color 0.2s ease;
   -webkit-tap-highlight-color: transparent;
 }
 .btn-primary {
   background: linear-gradient(180deg, var(--gold-soft), var(--gold));
-  color: #241a08;
+  color: var(--btn-ink);
 }
 .btn-secondary {
   background: transparent;
@@ -126,20 +289,48 @@ button { font: inherit; color: inherit; }
   color: var(--text);
   margin-top: 10px;
 }
+.btn-secondary:hover { border-color: var(--gold); }
 .btn:active { transform: scale(0.98); }
-.btn:focus-visible, .spread-option:focus-visible, .tarot-card:focus-visible {
+.btn:focus-visible, .spread-option:focus-visible, .tarot-card:focus-visible, .pill-btn:focus-visible, .mini-btn:focus-visible {
   outline: 3px solid var(--accent);
   outline-offset: 2px;
 }
 
 .result { scroll-margin-top: 12px; }
+.result-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+.result-head h2 { margin: 0; }
+.share-box {
+  margin: 0 0 12px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: var(--panel-alt);
+  border: 1px solid var(--gold);
+  font-size: 0.88rem;
+}
+.share-box p { margin: 0 0 6px; }
+.share-url-input {
+  width: 100%;
+  padding: 8px 10px;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  background: var(--bg-2);
+  color: var(--text);
+  font-size: 0.8rem;
+}
 
+/* Карты и живой 3D-переворот */
 .cards-row {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
   gap: 12px;
-  margin: 6px 0 16px;
+  margin: 8px 0 16px;
 }
 .card-slot {
   display: flex;
@@ -152,7 +343,7 @@ button { font: inherit; color: inherit; }
 
 .position-title {
   margin: 0 0 6px;
-  font-size: 0.85rem;
+  font-size: 0.82rem;
   color: var(--muted);
   text-align: center;
   min-height: 2.6em;
@@ -177,29 +368,41 @@ button { font: inherit; color: inherit; }
 .tarot-card {
   width: 100%;
   aspect-ratio: 2 / 3.3;
-  min-height: 150px;
+  min-height: 146px;
   padding: 0;
   border: 0;
   background: transparent;
-  perspective: 900px;
+  perspective: 1200px;
   cursor: pointer;
+  transition: transform 0.28s cubic-bezier(0.22, 0.85, 0.32, 1);
   -webkit-tap-highlight-color: transparent;
 }
+.tarot-card:hover { transform: translateY(-4px); }
+.tarot-card:active { transform: scale(0.97); }
+
 .card-inner {
   position: relative;
   display: block;
   width: 100%;
   height: 100%;
   transform-style: preserve-3d;
-  transition: transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
-  animation: deal 0.45s ease-out both;
+  transition: transform 0.82s cubic-bezier(0.22, 0.82, 0.28, 1.03);
+  animation: deal 0.52s cubic-bezier(0.2, 0.8, 0.2, 1) var(--deal-delay, 0ms) both;
 }
-.tarot-card.is-revealed .card-inner { transform: rotateY(180deg); }
+.tarot-card.is-revealed .card-inner {
+  animation: cardFlipLift 0.82s cubic-bezier(0.22, 0.82, 0.28, 1.02) forwards;
+}
+
 @keyframes deal {
-  from { opacity: 0; transform: translateY(-14px) scale(0.94); }
+  from { opacity: 0; transform: translateY(-16px) scale(0.93); }
   to { opacity: 1; transform: none; }
 }
-.tarot-card.is-revealed .card-inner { animation: none; }
+
+@keyframes cardFlipLift {
+  0% { transform: rotateY(0deg) translateY(0) scale(1); }
+  45% { transform: rotateY(92deg) translateY(-10px) scale(1.05); }
+  100% { transform: rotateY(180deg) translateY(0) scale(1); }
+}
 
 .card-face {
   position: absolute;
@@ -213,62 +416,136 @@ button { font: inherit; color: inherit; }
   overflow: hidden;
 }
 
-/* Рубашка карты — только CSS */
 .card-back {
   background-color: #2a1d52;
   background-image:
     repeating-linear-gradient(45deg, rgba(230, 194, 122, 0.16) 0 1px, transparent 1px 10px),
     repeating-linear-gradient(-45deg, rgba(230, 194, 122, 0.16) 0 1px, transparent 1px 10px),
     radial-gradient(circle at center, #3b2a70 0%, #221748 70%);
-  border: 2px solid var(--gold);
-  box-shadow: inset 0 0 0 4px #2a1d52, inset 0 0 0 5px rgba(230, 194, 122, 0.6);
+  border: 2px solid #e6c27a;
+  box-shadow: inset 0 0 0 4px #2a1d52, inset 0 0 0 5px rgba(230, 194, 122, 0.6), 0 8px 18px rgba(0, 0, 0, 0.35);
   flex-direction: column;
 }
-.back-ornament { font-size: 2rem; color: var(--gold); line-height: 1; }
-.back-hint { font-size: 0.7rem; color: var(--muted); margin-top: 6px; }
+.back-ornament { font-size: 2rem; color: #e6c27a; line-height: 1; }
+.back-hint { font-size: 0.7rem; color: #d6cbe8; margin-top: 6px; }
 
-/* Лицевая сторона */
 .card-front {
   transform: rotateY(180deg);
-  background: linear-gradient(160deg, #fbf3df, #efe0bd);
-  color: #2a2140;
-  border: 2px solid #b8934a;
-  box-shadow: inset 0 0 0 3px #fbf3df, inset 0 0 0 4px rgba(184, 147, 74, 0.7);
+  background: #1a1530;
+  border: 2px solid #c9a45a;
+  box-shadow: 0 10px 22px rgba(0, 0, 0, 0.34);
 }
+/* Гармония бархата и пергамента в ночной и светлой темах */
+[data-theme="dark"] .card-front.tex-velvet {
+  border-color: #e6c27a;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.55), 0 0 14px rgba(176, 140, 255, 0.24);
+}
+[data-theme="dark"] .card-front.tex-parchment,
+[data-theme="dark"] .card-front.tex-paper {
+  border-color: #c8a258;
+  box-shadow: 0 10px 22px rgba(0, 0, 0, 0.48), inset 0 0 18px rgba(24, 16, 40, 0.14);
+}
+[data-theme="light"] .card-front.tex-velvet {
+  border-color: #8f6824;
+  box-shadow: 0 10px 22px rgba(42, 26, 74, 0.24);
+}
+[data-theme="light"] .card-front.tex-parchment,
+[data-theme="light"] .card-front.tex-paper {
+  border-color: #a67c34;
+  box-shadow: 0 8px 18px rgba(90, 62, 18, 0.18);
+}
+
+/* Мягкий блик при открытии карты */
+.card-sheen {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(120deg, transparent 20%, rgba(255, 245, 210, 0.32) 48%, transparent 72%);
+  transform: translateX(-130%);
+  z-index: 2;
+}
+.tarot-card.is-revealed .card-sheen {
+  animation: sheenSweep 0.9s ease 0.35s 1;
+}
+@keyframes sheenSweep {
+  from { transform: translateX(-130%); }
+  to { transform: translateX(130%); }
+}
+
+/* Анимация рун при наведении и нажатии (touch-friendly) */
+.rune-tile { aspect-ratio: 2 / 3; }
+.rune-tile:hover .card-front,
+.rune-tile:focus-visible .card-front,
+.rune-tile.is-pulsing .card-front {
+  border-color: #f5e2b0;
+  box-shadow: 0 0 18px rgba(230, 194, 122, 0.5), 0 8px 20px rgba(0, 0, 0, 0.4);
+}
+.rune-tile:hover .stone-glyph,
+.rune-tile.is-pulsing .stone-glyph {
+  filter: drop-shadow(0 0 6px rgba(255, 232, 168, 0.85));
+  transition: filter 0.3s ease, transform 0.3s ease;
+}
+.rune-tile.is-pulsing {
+  animation: runePulse 0.65s ease;
+}
+@keyframes runePulse {
+  0% { transform: scale(1); }
+  40% { transform: scale(1.05) translateY(-4px); }
+  100% { transform: scale(1); }
+}
+
 .front-content {
+  position: relative;
+  z-index: 1;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: space-between;
   width: 100%;
   height: 100%;
-  padding: 12px 6px;
+  padding: 0;
   text-align: center;
 }
 .card-front.is-reversed .front-content { transform: rotate(180deg); }
-.front-label {
-  font-family: Georgia, "Times New Roman", serif;
-  font-size: 0.8rem;
-  color: #6b5424;
-  min-height: 1.2em;
-}
-.front-symbol {
-  font-size: clamp(1.8rem, 9vw, 3rem);
-  line-height: 1;
-}
-.front-name {
+.card-front .front-label { display: none; }
+.front-spacer { flex: 1; }
+.card-front .front-name {
   font-family: Georgia, "Times New Roman", serif;
   font-weight: 700;
-  font-size: clamp(0.72rem, 3.4vw, 0.95rem);
-  line-height: 1.2;
+  width: 100%;
+  height: 9.1%;
+  margin-bottom: 4.85%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 9%;
+  font-size: clamp(0.48rem, 2.4vw, 0.78rem);
+  line-height: 1.05;
+  color: #4a3614;
   overflow-wrap: anywhere;
 }
-.suit-wands .front-symbol { color: #b5531b; }
-.suit-cups .front-symbol { color: #2b62a8; }
-.suit-swords .front-symbol { color: #4d5a70; }
-.suit-pentacles .front-symbol { color: #3d7a3a; }
-.suit-major .front-symbol { color: #8a6a1f; }
+.card-front.tex-velvet .front-name { color: #f1dc8a; }
+.suit-wands.tex-velvet .front-name { color: #ffd2a0; }
+.suit-cups.tex-velvet .front-name { color: #bfefff; }
+.suit-swords.tex-velvet .front-name { color: #e6edf3; }
+.suit-pentacles.tex-velvet .front-name { color: #e6d27a; }
 
+.card-art { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.card-front.is-reversed .card-art { transform: rotate(180deg); }
+
+.back-rune { width: 26px; height: 40px; color: #e6c27a; }
+.rune-back {
+  background-color: #3a2a1c;
+  background-image: radial-gradient(circle at center, #5a4330 0%, #2e2116 75%);
+  border-color: #c9a36a;
+  box-shadow: inset 0 0 0 4px #3a2a1c, inset 0 0 0 5px rgba(201, 163, 106, 0.6);
+}
+.rune-front { background: #1c1630; border-color: #c9a36a; }
+.rune-front .front-name { color: #f3dfa9; text-shadow: 0 1px 2px #000; }
+.stone-glyph { width: 40px; height: 64px; overflow: visible; }
+.stone-glyph path { stroke-width: 4.5; }
+
+/* Толкования */
 .readings { display: grid; gap: 12px; margin-top: 14px; }
 .reading {
   background: var(--bg-2);
@@ -279,14 +556,14 @@ button { font: inherit; color: inherit; }
 }
 .reading-pos {
   margin: 0;
-  font-size: 0.8rem;
+  font-size: 0.78rem;
   text-transform: uppercase;
   letter-spacing: 0.08em;
   color: var(--gold);
 }
 .reading h3 {
   margin: 2px 0 0;
-  font-size: 1.15rem;
+  font-size: 1.12rem;
   font-family: Georgia, "Times New Roman", serif;
   display: flex;
   flex-wrap: wrap;
@@ -295,7 +572,7 @@ button { font: inherit; color: inherit; }
 }
 .badge {
   font-family: system-ui, sans-serif;
-  font-size: 0.72rem;
+  font-size: 0.7rem;
   font-weight: 600;
   padding: 2px 8px;
   border-radius: 999px;
@@ -303,56 +580,81 @@ button { font: inherit; color: inherit; }
   color: #f0c8ff;
   border: 1px solid #7a4a90;
 }
+[data-theme="light"] .badge {
+  background: #f2e2f7;
+  color: #5b2675;
+  border-color: #cfa7dc;
+}
+.badge-fixed {
+  background: #2d3f5e;
+  color: #cfe0ff;
+  border-color: #4a6a90;
+}
+[data-theme="light"] .badge-fixed {
+  background: #e1ebf7;
+  color: #244670;
+  border-color: #a9c4e4;
+}
 .reading-suit { margin: 0 0 6px; font-size: 0.82rem; color: var(--muted); }
 .reading-meaning { margin: 0 0 8px; }
-.reading-position { margin: 0; color: var(--muted); font-size: 0.95rem; }
+.reading-position { margin: 0; color: var(--muted); font-size: 0.94rem; }
 .reading-position strong { color: var(--text); }
-
-.actions { margin-top: 16px; }
-
-.footer { text-align: center; color: var(--muted); font-size: 0.85rem; padding-top: 6px; }
-
-@media (max-width: 359px) {
-  .spread-grid { grid-template-columns: 1fr; }
-  .cards-row { gap: 8px; }
-  .card-slot { width: calc((100% - 16px) / 3); }
+.reading-context {
+  margin: 8px 0 0;
+  padding-top: 8px;
+  border-top: 1px solid var(--line);
+  overflow-wrap: anywhere;
+  font-size: 0.95rem;
 }
+.reading-context strong { color: var(--gold-soft); }
 
-@media (prefers-reduced-motion: reduce) {
-  .card-inner { transition: none; animation: none; }
-}
-
-/* Переключатель Таро / Руны */
-.mode-switch {
+/* Итог: вывод читательницы рядом с разбором системы */
+.summary-split {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 6px;
-  padding: 5px;
-  margin-bottom: 16px;
-  background: var(--bg-2);
+  grid-template-columns: 1fr;
+  gap: 12px;
+  margin-top: 16px;
+}
+@media (min-width: 640px) {
+  .summary-split { grid-template-columns: 1fr 1fr; }
+}
+.summary-col {
+  padding: 14px;
+  border-radius: 14px;
   border: 1px solid var(--line);
-  border-radius: 16px;
+  background: var(--bg-2);
 }
-.mode-btn {
-  min-height: 50px;
-  border: 0;
-  border-radius: 12px;
-  background: transparent;
-  color: var(--muted);
-  font-weight: 700;
+.summary-system {
+  background: var(--panel-alt);
+  border-color: var(--gold);
+}
+.summary-col h3 {
+  margin: 0 0 4px;
   font-size: 1.05rem;
-  cursor: pointer;
-  -webkit-tap-highlight-color: transparent;
+  font-family: Georgia, "Times New Roman", serif;
+  color: var(--gold-soft);
 }
-.mode-btn.is-active {
-  background: linear-gradient(180deg, var(--gold-soft), var(--gold));
-  color: #241a08;
+.summary-sub { margin: 0 0 8px; font-size: 0.82rem; color: var(--muted); }
+.summary-system p { margin: 0 0 8px; font-size: 0.94rem; overflow-wrap: anywhere; }
+.summary-system p:last-child { margin-bottom: 0; }
+.summary-closing { font-weight: 600; color: var(--gold-soft); }
+.user-conclusion-input { min-height: 128px; }
+
+.actions { margin-top: 14px; }
+.actions-row {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 8px;
+}
+@media (min-width: 520px) {
+  .actions-row { grid-template-columns: 1fr 1fr; }
+  .actions-row .btn-secondary { margin-top: 0; }
 }
 
 /* Тон предсказания */
 .field-label {
   margin: 4px 0 8px;
-  font-size: 0.85rem;
+  font-size: 0.84rem;
   text-transform: uppercase;
   letter-spacing: 0.08em;
   color: var(--gold);
@@ -361,10 +663,10 @@ button { font: inherit; color: inherit; }
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 8px;
-  margin-bottom: 8px;
+  margin-bottom: 10px;
 }
 .tone-option {
-  min-height: 56px;
+  min-height: 54px;
   padding: 8px 10px;
   display: flex;
   flex-direction: column;
@@ -378,129 +680,126 @@ button { font: inherit; color: inherit; }
 }
 .tone-option.is-active {
   border-color: var(--gold);
-  background: #2f2352;
+  background: var(--panel-alt);
   box-shadow: 0 0 0 2px rgba(230, 194, 122, 0.25);
 }
-.tone-title { font-weight: 700; font-size: 0.98rem; }
+.tone-title { font-weight: 700; font-size: 0.96rem; }
 .tone-hint { font-size: 0.78rem; color: var(--muted); }
 
-.note {
-  margin: -6px 0 12px;
-  font-size: 0.85rem;
-  color: var(--muted);
-}
-
-/* Значки мастей и руны */
-.front-symbol { width: clamp(34px, 11vw, 56px); height: auto; }
-.front-rune { width: auto; height: clamp(48px, 16vw, 84px); aspect-ratio: 40 / 64; color: #5a3f1c; }
-.back-rune { width: 26px; height: 40px; color: var(--gold); }
-.rune-tile { aspect-ratio: 2 / 3; }
-.rune-back {
-  background-color: #3a2a1c;
-  background-image:
-    radial-gradient(circle at center, #5a4330 0%, #2e2116 75%);
-  border-color: #c9a36a;
-  box-shadow: inset 0 0 0 4px #3a2a1c, inset 0 0 0 5px rgba(201, 163, 106, 0.6);
-}
-.rune-front {
-  background: linear-gradient(160deg, #e9d3a8, #c9a36a);
-  border-color: #7a5a2c;
-  box-shadow: inset 0 0 0 3px #e2c897, inset 0 0 0 4px rgba(122, 90, 44, 0.6);
-}
-.rune-front .front-label { color: #5a3f1c; }
-
-.badge-fixed {
-  background: #2d3f5e;
-  color: #cfe0ff;
-  border-color: #4a6a90;
-}
-
-@media (max-width: 359px) {
-  .tone-grid { grid-template-columns: 1fr; }
-}
-
-
-.front-symbol { aspect-ratio: 1 / 1; flex: none; }
-.front-rune { flex: none; }
-/* ===== Новый визуал карт и рун ===== */
-.card-art { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
-.card-front .front-content { position: relative; z-index: 1; padding: 0; }
-.card-front .front-label { display: none; }
-.front-spacer { flex: 1; }
-.card-front .front-name {
-  width: 100%;
-  height: 9.1%;
-  margin-bottom: 4.85%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 0 9%;
-  font-size: clamp(0.5rem, 2.5vw, 0.8rem);
-  line-height: 1.05;
-  color: #4a3614;
-}
-.card-front.tex-velvet .front-name { color: #f1dc8a; }
-.suit-wands.tex-velvet .front-name { color: #ffd2a0; }
-.suit-cups.tex-velvet .front-name { color: #bfefff; }
-.suit-swords.tex-velvet .front-name { color: #e6edf3; }
-.suit-pentacles.tex-velvet .front-name { color: #e6d27a; }
-.card-front { background: #1a1530; border-color: #c9a45a; box-shadow: none; }
-.rune-front { background: #1c1630; border-color: #c9a36a; box-shadow: none; }
-.rune-front .front-name { color: #f3dfa9; text-shadow: 0 1px 2px #000; }
-.stone-glyph { width: 40px; height: 64px; overflow: visible; }
-.stone-glyph path { stroke-width: 4.5; }
-.card-front.is-reversed .card-art { transform: rotate(180deg); }
-/* ===== Вопрос и анализ ===== */
+/* Вопрос, подсказки, режим наставника */
 .question-input {
   display: block;
   width: 100%;
-  min-height: 84px;
+  min-height: 82px;
   resize: vertical;
-  padding: 12px;
+  padding: 11px 12px;
   border-radius: 12px;
   border: 2px solid var(--line);
   background: var(--bg-2);
   color: var(--text);
-  font: inherit;
   font-size: 16px;
   line-height: 1.4;
 }
 .question-input:focus { outline: none; border-color: var(--gold); }
-.question-input::placeholder { color: #9d92ba; }
+.question-input::placeholder { color: var(--muted); opacity: 0.8; }
 .hint-label { margin: 10px 0 6px; font-size: 0.82rem; color: var(--muted); }
 .hint-chips { display: flex; flex-wrap: wrap; gap: 6px; }
 .hint-chip {
-  min-height: 36px;
-  padding: 6px 12px;
+  min-height: 34px;
+  padding: 5px 11px;
   border-radius: 999px;
   border: 1px solid var(--line);
   background: var(--bg-2);
   color: var(--gold-soft);
-  font-size: 0.85rem;
+  font-size: 0.83rem;
   cursor: pointer;
+  text-align: left;
   -webkit-tap-highlight-color: transparent;
 }
+.hint-chip.is-selected {
+  border-color: var(--gold);
+  background: var(--panel-alt);
+}
+
 .analysis {
   margin-top: 12px;
   padding: 10px 12px;
   border-radius: 12px;
-  background: #2f2352;
+  background: var(--panel-alt);
   border: 1px solid var(--gold);
+  font-size: 0.94rem;
 }
 .analysis p { margin: 2px 0; }
 .analysis-label { color: var(--muted); }
+.analysis-sub { color: var(--muted); font-size: 0.88rem; }
 .analysis strong { color: var(--gold-soft); }
+
+.mentor-box {
+  margin-top: 12px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  overflow: hidden;
+  background: var(--bg-2);
+}
+.mentor-toggle {
+  width: 100%;
+  min-height: 46px;
+  padding: 10px 12px;
+  border: 0;
+  background: transparent;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  text-align: left;
+  font-weight: 700;
+  color: var(--gold-soft);
+  cursor: pointer;
+}
+.mentor-chevron { font-size: 0.82rem; color: var(--muted); flex: none; }
+.mentor-body {
+  padding: 0 12px 12px;
+  border-top: 1px solid var(--line);
+}
+.mentor-q { margin-top: 10px; }
+.mentor-q label {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+.mentor-input {
+  margin-top: 6px;
+  width: 100%;
+  padding: 9px 11px;
+  border-radius: 10px;
+  border: 1.5px solid var(--line);
+  background: var(--panel);
+  color: var(--text);
+  font-size: 15px;
+}
+.mentor-input:focus { outline: none; border-color: var(--gold); }
+.mentor-echo {
+  margin: 10px 0 0;
+  padding: 9px 11px;
+  border-radius: 10px;
+  background: var(--panel-alt);
+  border: 1px dashed var(--gold);
+  font-size: 0.88rem;
+}
+
 .link-btn {
   margin-top: 6px;
-  padding: 6px 0;
-  min-height: 36px;
+  padding: 4px 0;
+  min-height: 34px;
   border: 0;
   background: none;
   color: var(--gold);
   text-decoration: underline;
   cursor: pointer;
 }
-.note-inline { margin: 8px 0 0; font-size: 0.85rem; color: var(--muted); }
+.note { margin: -6px 0 12px; font-size: 0.84rem; color: var(--muted); }
+.note-inline { margin: 8px 0 0; font-size: 0.84rem; color: var(--muted); }
 .auto-badge {
   display: inline-block;
   margin-left: 6px;
@@ -509,7 +808,7 @@ button { font: inherit; color: inherit; }
   font-size: 0.66rem;
   font-weight: 600;
   background: var(--gold);
-  color: #241a08;
+  color: var(--btn-ink);
   vertical-align: middle;
 }
 .question-summary {
@@ -520,20 +819,157 @@ button { font: inherit; color: inherit; }
   border: 1px dashed var(--gold);
 }
 .question-text { margin: 0; overflow-wrap: anywhere; }
-.question-meta { margin: 4px 0 0; font-size: 0.88rem; color: var(--muted); }
+.question-meta { margin: 4px 0 0; font-size: 0.86rem; color: var(--muted); }
 .question-meta strong { color: var(--gold-soft); }
-.reading-context {
-  margin: 8px 0 0;
-  padding-top: 8px;
-  border-top: 1px solid var(--line);
-  overflow-wrap: anywhere;
+
+/* Натальная карта */
+.natal-form { display: grid; gap: 10px; }
+.natal-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
 }
-.reading-context strong { color: var(--gold-soft); }
-.summary {
-  margin: 14px 0 0;
+@media (max-width: 479px) {
+  .natal-grid { grid-template-columns: 1fr; }
+}
+.natal-field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 0.86rem;
+  color: var(--muted);
+}
+.natal-field input,
+.natal-field select {
+  width: 100%;
+  min-height: 44px;
+  padding: 8px 10px;
+  border-radius: 10px;
+  border: 1.5px solid var(--line);
+  background: var(--bg-2);
+  color: var(--text);
+  font-size: 15.5px;
+}
+.natal-field input:focus,
+.natal-field select:focus { outline: none; border-color: var(--gold); }
+.natal-toggle { margin-bottom: 0; }
+.natal-result { margin-top: 16px; }
+.natal-meta {
+  text-align: center;
+  font-size: 0.88rem;
+  color: var(--muted);
+  margin-bottom: 10px;
+}
+.natal-meta strong { color: var(--gold-soft); }
+.natal-wheel-wrap {
+  display: flex;
+  justify-content: center;
+  margin: 4px 0 14px;
+}
+.natal-wheel {
+  width: 100%;
+  max-width: 390px;
+  height: auto;
+  display: block;
+}
+.big-three {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin-bottom: 14px;
+}
+.big-card {
+  padding: 10px 8px;
+  border-radius: 12px;
+  background: var(--bg-2);
+  border: 1px solid var(--line);
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.big-kicker { font-size: 0.74rem; color: var(--gold); }
+.big-card strong { font-size: 0.92rem; color: var(--text); }
+.big-card span:last-child { font-size: 0.74rem; color: var(--muted); }
+
+.natal-overview,
+.elements-bar-box {
   padding: 12px 14px;
   border-radius: 12px;
-  background: #2f2352;
-  border: 1px solid var(--gold);
-  overflow-wrap: anywhere;
+  background: var(--panel-alt);
+  border: 1px solid var(--line);
+  margin-bottom: 12px;
+}
+.natal-overview h3,
+.elements-bar-box h3,
+.natal-list h3 {
+  margin: 0 0 8px;
+  font-size: 1rem;
+  font-family: Georgia, "Times New Roman", serif;
+  color: var(--gold-soft);
+}
+.natal-overview p { margin: 0; font-size: 0.94rem; }
+.elements-grid { display: grid; gap: 8px; }
+.elem-head {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.85rem;
+  margin-bottom: 3px;
+}
+.elem-track {
+  height: 8px;
+  border-radius: 999px;
+  background: var(--bg-2);
+  overflow: hidden;
+}
+.elem-fill { height: 100%; border-radius: 999px; }
+
+.natal-list { display: grid; gap: 8px; margin-bottom: 12px; }
+.natal-planet {
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: var(--bg-2);
+  border: 1px solid var(--line);
+}
+.natal-planet-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 4px;
+}
+.planet-glyph { font-size: 1.15rem; font-weight: 700; }
+.planet-pos { font-size: 0.82rem; color: var(--muted); margin-left: auto; }
+.natal-planet p { margin: 0; font-size: 0.9rem; color: var(--muted); }
+
+.natal-aspect {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 8px 10px;
+  border-radius: 10px;
+  background: var(--bg-2);
+  border: 1px solid var(--line);
+}
+.aspect-dot { width: 10px; height: 10px; border-radius: 50%; flex: none; margin-top: 6px; }
+.natal-aspect p { margin: 0; font-size: 0.88rem; }
+.natal-disclaimer { font-size: 0.8rem; }
+
+.footer { text-align: center; color: var(--muted); font-size: 0.82rem; padding-top: 6px; }
+
+@media (max-width: 390px) {
+  .day-card-body { gap: 10px; }
+  .day-card-mini { width: 84px !important; min-height: 138px !important; }
+  .big-three { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 359px) {
+  .spread-grid, .tone-grid { grid-template-columns: 1fr; }
+  .cards-row { gap: 8px; }
+  .card-slot { width: calc((100% - 16px) / 3); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card-inner, .tarot-card, .card-sheen, .rune-tile { transition: none !important; animation: none !important; }
+  .tarot-card.is-revealed .card-inner { transform: rotateY(180deg); }
 }

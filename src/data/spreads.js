@@ -1,3 +1,4 @@
+import { choiceSpread, runeRelationsSpread } from './extraSpreads.js';
 const positions3 = [
   { title: 'Прошлое', meaning: 'Что повлияло на ситуацию и привело к ней.' },
   { title: 'Настоящее', meaning: 'Что происходит сейчас и в чём суть момента.' },
@@ -40,7 +41,7 @@ export const tarotSpreads = [
       { title: 'Партнёр', meaning: 'Чувства и состояние другого человека.' },
       { title: 'Между вами', meaning: 'Что происходит между вами и куда развиваются отношения.' },
     ],
-  },
+  },  choiceSpread,
 ];
 
 export const runeSpreads = [
@@ -69,4 +70,6 @@ export const runeSpreads = [
       { title: 'Совет', meaning: 'Как лучше поступить.' },
     ],
   },
+  runeRelationsSpread,
+  choiceSpread,
 ];

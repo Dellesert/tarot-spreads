@@ -1,5 +1,5 @@
 // Руны Старшего Футарка, нарисованные SVG-линиями (без шрифтов и картинок).
-const P = {
+export const RUNE_PATHS = {
   fehu: 'M14 4V60 M14 16L28 8 M14 30L28 22',
   uruz: 'M12 60V6 L28 22V60',
   thurisaz: 'M14 4V60 M14 20L28 32L14 44',
@@ -26,13 +26,15 @@ const P = {
   othala: 'M8 60V32L20 10L32 32V60 M8 32L20 52 M32 32L20 52',
 };
 
-export default function RuneGlyph({ glyph, className }) {
+export function RuneGlyphPaths({ glyph, className }) {
   return (
     <svg className={className} viewBox="0 0 40 64" aria-hidden="true" focusable="false">
-      <path d={P[glyph] || P.isa} fill="none" stroke="currentColor" strokeWidth="4" strokeLinecap="round" strokeLinejoin="round" />
+      <path d={RUNE_PATHS[glyph] || RUNE_PATHS.isa} fill="none" stroke="currentColor" strokeWidth="4" strokeLinecap="round" strokeLinejoin="round" />
     </svg>
   );
 }
+
+export default RuneGlyphPaths;
 
 // Знаки мастей Таро — тоже SVG, чтобы не зависеть от шрифтов с алхимическими символами.
 export function SuitIcon({ suit, className }) {

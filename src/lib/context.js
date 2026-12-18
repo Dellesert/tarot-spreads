@@ -129,36 +129,81 @@ function cardLens(card) {
   return SUIT_LENS[card.suit || 'major'] || SUIT_LENS.major;
 }
 
+function lowerFirst(text) {
+  const s = String(text || '').trim();
+  if (!s) return s;
+  return s.charAt(0).toLowerCase() + s.slice(1);
+}
+
+function trimStop(text) {
+  return String(text || '').trim().replace(/[.!?…]+$/, '');
+}
+
+const ROLE_LINE = {
+  past: 'Это относится к тому, что уже повлияло на ситуацию.',
+  present: 'Это описывает то, что происходит сейчас.',
+  future: 'Это вероятное развитие событий, если ничего не менять.',
+  advice: 'Из этого следует, как лучше поступить.',
+  obstacle: 'Это показывает, что именно мешает.',
+  core: 'Это главная суть происходящего.',
+  self: 'Это про ваше состояние в этих отношениях.',
+  other: 'Это про то, как ситуацию видит другой человек.',
+  between: 'Это про то, что происходит между вами.',
+  pathA: 'Так выглядит первый вариант.',
+  pathB: 'Так выглядит второй вариант.',
+};
+
+const TONE_CLOSE = {
+  hard: {
+    up: 'Сделайте из этого конкретный шаг и не откладывайте его.',
+    rev: 'Сначала признайте, что здесь мешает, и только потом действуйте.',
+  },
+  calm: {
+    up: 'Можно двигаться спокойно, без спешки.',
+    rev: 'Пауза здесь полезна: дайте себе время разобраться.',
+  },
+  neutral: {
+    up: 'Опирайтесь на это значение, когда будете решать.',
+    rev: 'Перед решением проверьте, чего именно не хватает: ясности или готовности.',
+  },
+  romantic: {
+    up: 'Прислушайтесь к тому, что в этом откликается сердцу.',
+    rev: 'Отнеситесь бережно к себе, даже если ответ пока неясен.',
+  },
+};
+
 export function questionContext(card, reversed, position, analysis, tone, mentor) {
-  const category = analysis?.category || 'general';
-  const cat = CAT_CONTEXT[category] ? category : 'general';
+  const meaning = trimStop(reversed ? card.reversed : card.upright);
   const role = positionRole(position.title);
-  const base = CAT_CONTEXT[cat][role] || CAT_CONTEXT[cat].core;
-  const lens = cardLens(card);
+  const question = analysis?.question || '';
+  const pos = position.title || 'этой позиции';
+  const state = reversed ? ' в перевёрнутом положении' : '';
 
-  const parts = [base];
-  parts.push(
-    'Через призму «' + lens.label + '» здесь выходит на первый план ' + lens.energy + '.'
-  );
-
-  if (analysis?.secondaryTitle && (role === 'core' || role === 'advice' || role === 'pathA' || role === 'pathB')) {
+  const parts = [];
+  if (question) {
     parts.push(
-      'Учитывая переплетение с темой «' + analysis.secondaryTitle.toLowerCase() + '», смотрите на знак и в практическом, и в личном ключе.'
+      'По вопросу «' + question + '» карта «' + card.name + '»' + state +
+      ' в позиции «' + pos + '» говорит: ' + lowerFirst(meaning) + '.'
+    );
+  } else {
+    parts.push(
+      'Карта «' + card.name + '»' + state + ' в позиции «' + pos + '» говорит: ' + lowerFirst(meaning) + '.'
     );
   }
+  if (ROLE_LINE[role]) parts.push(ROLE_LINE[role]);
 
   if (mentor?.goal && (role === 'advice' || role === 'future' || role === 'core')) {
-    parts.push('Для вашего ориентира («' + mentor.goal + '») эта позиция даёт прямой ключ.');
+    parts.push('Вы хотели ' + lowerFirst(trimStop(mentor.goal)) + ', и эта карта отвечает именно на это.');
   }
   if (mentor?.blocker && (role === 'obstacle' || role === 'present' || reversed)) {
-    parts.push('Это напрямую откликается на то, что вас сейчас держит («' + mentor.blocker + '»).');
+    parts.push('Это связано с тем, что вас сейчас держит: ' + lowerFirst(trimStop(mentor.blocker)) + '.');
   }
 
-  const close = (TONE_ANALYSIS_CLOSE[tone] || TONE_ANALYSIS_CLOSE.neutral)[reversed ? 'rev' : 'up'];
+  const close = (TONE_CLOSE[tone] || TONE_CLOSE.neutral)[reversed ? 'rev' : 'up'];
   parts.push(close);
 
   return {
-    question: analysis?.question || '',
+    question,
     text: parts.join(' '),
   };
 }
@@ -251,7 +296,7 @@ export function buildReadingSynthesis({ drawn, revealed, analysis, tone, mentor,
     const bits = [];
     if (mentor.goal) bits.push('ваш фокус — «' + mentor.goal + '»');
     if (mentor.blocker) bits.push('главное напряжение — «' + mentor.blocker + '»');
-    mentorLine = 'С учётом настройки наставника (' + bits.join('; ') + '), опирайтесь прежде всего на совет финальной позиции и сверьте его со своим внутренним выводом рядом.';
+    mentorLine = 'Вы уточнили: ' + bits.join(', ') + '. Сверьте это с советом последней карты и со своим выводом.';
   }
 
   const toneWrap = {
